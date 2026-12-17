@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 17: Electrical System, ECU, Sensors, OBD & CAN Bus — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p17">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 7 · Topics 61–70</div>
+        <h1>Page 17: Electrical System, ECU, Sensors, OBD & CAN Bus</h1>
+        <p class="page-lead">How the 12V battery, alternator, starter relay, ECU control loop, sensors, fuses, OBD-II diagnostics and the two-wire CAN bus run a modern car.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: 3D Electrical Loop, ECU & CAN Bus</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-7">
+        <h2>Topics 61–70: Power Chain &amp; Control Modules (Figures 7.1–7.2)</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Topic</th><th>Key Facts</th></tr></thead>
+            <tbody>
+              <tr><td>61–63 Battery, Alternator, Starter</td><td>12V lead-acid (12.6V resting; Ah = capacity; CCA = cold cranking at -18°C). Starter draws 150–300A+. Alternator outputs 13.8–14.5V DC while running.</td></tr>
+              <tr><td>64–65 ECU &amp; Sensors</td><td>ECU reads <strong>O2 (lambda)</strong>, <strong>MAF</strong>, <strong>MAP</strong>, <strong>Crankshaft</strong> (no signal = no start), coolant temp &amp; throttle sensors to drive injectors/coils.</td></tr>
+              <tr><td>66–68 Fuses, Relays, Wiring</td><td>Fuses protect wire from fire (always match rating). Relays let a tiny dashboard switch control 100A+ loads. Metal body acts as ground (-) return.</td></tr>
+              <tr><td>69–70 OBD &amp; CAN Bus</td><td>16-pin OBD-II reads DTCs (e.g. <code>P0301</code> = Cyl 1 misfire). CAN bus is a two-wire twisted-pair network sharing data across ECU, ABS, airbag &amp; cluster.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card span-5">
+        <h2>Diagnostic Checks &amp; Sensor Impact</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Symptom</th><th>Likely Cause &amp; First Check</th></tr></thead>
+            <tbody>
+              <tr><td>Slow cranking</td><td>Weak battery / corroded terminals (&lt;12.4V)</td></tr>
+              <tr><td>Click, no crank</td><td>Dead battery, starter solenoid, or ground strap</td></tr>
+              <tr><td>Battery lamp on driving</td><td>Alternator / belt fault (check 13.8–14.5V running)</td></tr>
+              <tr><td>Check-engine lamp</td><td>Read OBD-II fault code with scanner</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout" style="margin-top:12px"><strong>How one small sensor hurts performance:</strong> Dirty MAF under-reports air → lean hesitation; tired O2 sensor skews fuel trim → high fuel use &amp; hot catalyst; failed crank sensor → instant engine shutoff!</div>
+      </div>
+    
+    </section>
+  </main>
+
+  <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 11: Fuel Systems, Cooling, Lubrication & Engine Faults — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p11">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 3 · Topics 27–30</div>
+        <h1>Page 11: Fuel Systems, Cooling, Lubrication & Engine Faults</h1>
+        <p class="page-lead">Port vs Direct Injection vs Common Rail, how the thermostat regulates 85–95°C coolant, 5W-30 oil protection, and diagnosing overheating, knocking, misfiring and oil leaks.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: 3D Cooling Circuit, Oil Sump & Faults</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-6">
+        <h2>Topics 27–29: Injection, Cooling &amp; Lubrication (Figure 3.2)</h2>
+        <ul>
+          <li><strong>Fuel systems:</strong> <em>Port injection</em> sprays into intake port (washes valves). <em>Direct injection (DI)</em> sprays at 150–350 bar into cylinders for efficiency/power (can cause valve carbon build-up). <em>Common rail diesel</em> uses a 2,000+ bar rail.</li>
+          <li><strong>Cooling circuit:</strong> Water pump circulates coolant (water + antifreeze raising boiling point &amp; preventing corrosion). Thermostat stays shut when cold (bypass loop) and opens at <strong>85–95 °C</strong> to flow through the radiator.</li>
+          <li><strong>Lubrication:</strong> Oil pump feeds bearings, rings and cams. <code>5W-30</code> means thin flow when cold (<code>5W</code>) and 30-grade viscosity at operating heat.</li>
+        </ul>
+      </div>
+      <div class="card span-6">
+        <h2>Topic 30: Common Engine Problems</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Problem</th><th>Typical Causes</th><th>What You Notice</th></tr></thead>
+            <tbody>
+              <tr><td>Overheating</td><td>Low coolant, stuck thermostat, failed fan/pump</td><td>High temp gauge, steam, sweet smell — stop &amp; never open a hot cap!</td></tr>
+              <tr><td>Knocking (detonation)</td><td>Low octane fuel, carbon, bad timing, heat</td><td>Metallic pinging under load; can destroy pistons</td></tr>
+              <tr><td>Misfiring</td><td>Worn spark plugs, coil/injector fault, vacuum leak</td><td>Rough idle, jerking, flashing check-engine light</td></tr>
+              <tr><td>Oil leaks</td><td>Aged valve cover, sump or crank gaskets</td><td>Oil spots under car, burning smell, dropping dipstick</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="qa-list" style="margin-top:12px">
+          <div class="qa-item"><div class="qa-q">Q. Why does an engine need engine oil?</div><div class="qa-a">Without an oil film, metal parts rub directly and seize in seconds. Oil cuts friction, carries heat away, seals piston rings, prevents corrosion, and carries soot to the filter.</div></div>
+          <div class="qa-item"><div class="qa-q">Q. What happens if engine temperature becomes too high?</div><div class="qa-a">Coolant boils, oil thins out, pistons expand and seize, the aluminium cylinder head can warp, and the head gasket can blow.</div></div>
+        </div>
+      </div>
+    
+    </section>
+  </main>
+
+ <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+
+  
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Cars Really Work — 3D Interactive Study Guide (24 Pages)</title>
+   <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-page-id="home">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Interactive 3D Study Guide ·  Dedicated Pages</div>
+        <h1>How Cars Really Work — 3D Engineering Lab</h1>
+        <p class="page-lead">
+          From tyres, body aerodynamics, and four-stroke engines to dual-clutch DSG, braking physics, CAN bus, EV batteries, and autonomous driving. Explore every concept from the illustrated study guide with live 3D models, interactive telemetry, calculators, and plain-language Q&amp;A.
+        </p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Full 5-System 3D Car Cutaway (Interactive)</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click any 3D part to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="card span-7">
+        <h2>The Five Systems Inside Every Car</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead>
+              <tr><th>System</th><th>Job</th><th>Main Parts</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Power source</td><td>Creates the driving force</td><td>Engine or electric motor, fuel/battery</td></tr>
+              <tr><td>Transmission &amp; drivetrain</td><td>Delivers and multiplies that force</td><td>Clutch, gearbox, driveshafts, differential</td></tr>
+              <tr><td>Chassis</td><td>Supports, steers, cushions and stops the car</td><td>Suspension, steering, brakes, wheels and tyres</td></tr>
+              <tr><td>Body</td><td>Houses people, protects them, shapes airflow</td><td>Shell, doors, panels, glass, bumpers</td></tr>
+              <tr><td>Electrical &amp; electronics</td><td>Starts, monitors and controls everything</td><td>Battery, alternator, ECU, sensors, wiring, CAN bus</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card span-5">
+        <h2>5-Week Guided Study Path</h2>
+        <ul>
+          <li><strong>Week 1 (Pages 01–08):</strong> Body, aerodynamics, materials, tyres, wheels, and the 5-point tyre pressure &amp; temperature lesson.</li>
+          <li><strong>Week 2 (Pages 09–13):</strong> Four-stroke engines, turbochargers, cooling/lubrication, transmissions (MT/AT/CVT/DSG) &amp; drivetrains.</li>
+          <li><strong>Week 3 (Pages 14–16):</strong> Suspension, body roll, understeer/oversteer, weight transfer, disc/drum brakes, ABS &amp; stopping distance.</li>
+          <li><strong>Week 4 (Pages 17–20):</strong> 12V electrics, ECU, sensors, CAN bus, fuel/intake/exhaust, BS6, driving physics, crumple zones &amp; ADAS.</li>
+          <li><strong>Week 5 (Pages 21–23):</strong> Performance tuning, all powertrains (Hybrid/EV/FCEV), EV thermal management, ownership, CAE/FEA &amp; Quick Formula Sheet.</li>
+        </ul>
+        <div class="callout">
+          <strong>Tip:</strong> Use the left sidebar filter to jump directly to any topic (1–70+), or mark each page complete to track your progress.
+        </div>
+      </div>
+
+      <div class="card span-12">
+        <h2>All 23 Specialized 3D Learning Pages</h2>
+        <p>Every page below launches a dedicated 3D simulation alongside full study tables, worked calculations, and "Why?" answers.</p>
+        <div class="pages-catalog" id="pages-catalog"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="three.min.js"></script>
+<script src="js/orbit.js"></script>
+<script src="manifest.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/scene part1.js"></script>
+<script src="js/scene part 2.js"></script>
+<script src="js/scene part 3.js"></script>
+<script src="js/app shell.js"></script>
+
+</body>
+</html>

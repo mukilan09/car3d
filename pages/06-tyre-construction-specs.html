@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 06: Tyre Construction, Sidewall Specs & Wheels — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p06">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 2 · Topics 9, 10 & 17</div>
+        <h1>Page 06: Tyre Construction, Sidewall Specs & Wheels</h1>
+        <p class="page-lead">The tyre is the only part touching the road—four palm-sized contact patches transmit every braking, accelerating, and steering force.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: Exploded 3D Tyre & Spec Customizer</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-6">
+        <h2>Topic 9: Tubeless Radial Construction (Figure 2.1)</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Layer</th><th>Function</th></tr></thead>
+            <tbody>
+              <tr><td>Tread</td><td>Rubber touching the road; grooves channel water away.</td></tr>
+              <tr><td>Steel / nylon belts</td><td>Under-tread layers keep the tread flat and resist punctures.</td></tr>
+              <tr><td>Sidewall</td><td>Flexes to absorb bumps; carries size, DOT week/year (e.g. 3224 = week 32 of 2024), load &amp; speed ratings.</td></tr>
+              <tr><td>Inner liner</td><td>Airtight rubber layer doing the job of an inner tube.</td></tr>
+              <tr><td>Bead (steel wire)</td><td>Steel-wire hoop locking the tyre tightly onto the rim flange.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card span-6">
+        <h2>Topics 10 &amp; 17: Decoding <code>205/55 R16 91V</code> &amp; Wheel Specs</h2>
+        <ul>
+          <li><strong>205:</strong> Nominal section width in mm.</li>
+          <li><strong>55:</strong> Aspect ratio (sidewall height = 55% of width = <code>205 × 0.55 = 112.75 mm</code>).</li>
+          <li><strong>R:</strong> Radial construction (cords run across the tread).</li>
+          <li><strong>16:</strong> Rim diameter in inches (<code>406.4 mm</code>). Overall diameter ≈ <code>406.4 + 2 × 112.75 = 632 mm</code>.</li>
+          <li><strong>91V:</strong> Load index <code>91</code> (615 kg/tyre) &amp; Speed rating <code>V</code> (up to 240 km/h).</li>
+        </ul>
+        <h3>Topic 17: Wheel Specifications</h3>
+        <p><strong>Rim size</strong> (e.g. <code>16 × 6.5J</code>), <strong>Offset (ET)</strong> (distance in mm from hub face to wheel centreline—higher ET sits further inside the arch), <strong>PCD / Bolt pattern</strong> (e.g. <code>5×100</code> = 5 bolts on a 100 mm circle), plus <strong>centre bore</strong>. Wrong offset or PCD alters scrub radius or simply will not bolt on.</p>
+      </div>
+    
+    </section>
+  </main>
+
+  <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+
+  
+</body>
+</html>

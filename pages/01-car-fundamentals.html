@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 01: Car Fundamentals & Five Core Systems — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-page-id="p01">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 1 · Topic 1</div>
+        <h1>Page 01: Car Fundamentals & Five Core Systems</h1>
+        <p class="page-lead">A car is a machine that converts stored energy (fuel or battery charge) into controlled motion, while keeping passengers comfortable and safe.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: Energy Path (Fuel → Heat → Motion)</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-7">
+        <h2>The Five Systems &amp; Energy Path</h2>
+        <p>Every car, from a compact city hatchback to a dual-motor electric SUV, is built from the exact same five systems working in concert:</p>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>System</th><th>Job</th><th>Main Parts</th></tr></thead>
+            <tbody>
+              <tr><td>Power source</td><td>Creates the driving force</td><td>Engine or electric motor, fuel tank / HV battery</td></tr>
+              <tr><td>Transmission &amp; drivetrain</td><td>Delivers and multiplies that force</td><td>Clutch, gearbox, driveshafts, differential</td></tr>
+              <tr><td>Chassis</td><td>Supports, steers, cushions and stops the car</td><td>Suspension, steering, brakes, wheels and tyres</td></tr>
+              <tr><td>Body</td><td>Houses people, protects them, shapes airflow</td><td>Shell, doors, panels, glass, bumpers</td></tr>
+              <tr><td>Electrical &amp; electronics</td><td>Starts, monitors and controls everything</td><td>Battery, alternator, ECU, sensors, wiring, CAN bus</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card span-5">
+        <h2>Topic 1: Why Efficiency Matters</h2>
+        <div class="formula-box">Fuel Energy (100%) → Heat Loss (~70–75%) + Friction/Accessories + Wheel Motion (~25–30%)</div>
+        <p>In a typical petrol internal combustion engine, roughly <strong>70–75% of the fuel's chemical energy is lost as heat</strong> through the exhaust pipe and radiator coolant.</p>
+        <div class="callout good">
+          <strong>Compare in 3D:</strong> Toggle between Petrol (~27%), Diesel (~35%), and Electric EV (~85%) in the 3D scene above to see how much energy reaches the road versus escaping as waste heat.
+        </div>
+      </div>
+    
+    </section>
+  </main>
+
+  
+  <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+
+</body>
+</html>

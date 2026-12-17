@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 15: Understeer, Oversteer, Weight Transfer & Stability — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p15">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 5 · Topics 47–50</div>
+        <h1>Page 15: Understeer, Oversteer, Weight Transfer & Stability</h1>
+        <p class="page-lead">How braking, acceleration and cornering shift load across the four tyres—and why front vs rear tyre saturation creates understeer or oversteer.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: 3D Skidpad & Dynamic Weight Transfer</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-6">
+        <h2>Topics 47–50: Understeer, Oversteer &amp; Load Shift (Figures 5.2–5.3)</h2>
+        <ul>
+          <li><strong>Understeer (front tyres lose grip):</strong> Car pushes wide; nose runs straight on. <em>Fix:</em> ease off throttle, reduce steering angle, then turn in smoothly.</li>
+          <li><strong>Oversteer (rear tyres lose grip):</strong> Tail swings out; car rotates more than intended. <em>Fix:</em> steer gently into the slide (counter-steer), ease off throttle (do not slam brakes), look where you want to go.</li>
+          <li><strong>Weight transfer:</strong> Braking shifts load forward; acceleration shifts load rearward; cornering shifts load to outer tyres. Because tyre load-to-grip flattens at high loads, heavy load transfer reduces total car grip.</li>
+        </ul>
+      </div>
+      <div class="card span-6">
+        <h2>Important Concepts Answered</h2>
+        <div class="qa-list">
+          <div class="qa-item"><div class="qa-q">Q. Why does sudden steering input affect stability?</div><div class="qa-a">A sharp turn demands instant lateral grip and violently shifts load to the outer tyres, risking rear swing-out or tipping in tall vehicles. ESC intervenes by braking individual wheels.</div></div>
+          <div class="qa-item"><div class="qa-q">Q. Why does braking while cornering require care?</div><div class="qa-a">Braking uses up part of the tyre's friction circle budget and shifts weight forward—unloading the rear tyres so the tail may step out. Brake straight before the turn.</div></div>
+          <div class="qa-item"><div class="qa-q">Q. Why is a lower centre of gravity beneficial?</div><div class="qa-a">Less body roll, less weight transfer, lower rollover risk, and more even load across all four tyres = more total grip.</div></div>
+        </div>
+      </div>
+    
+    </section>
+  </main>
+
+ <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+
+  
+</body>
+</html>

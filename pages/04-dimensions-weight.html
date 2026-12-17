@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 04: Car Dimensions & Vehicle Weight — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p04">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 1 · Topics 4 & 5</div>
+        <h1>Page 04: Car Dimensions & Vehicle Weight</h1>
+        <p class="page-lead">Wheelbase, track width, ground clearance, overhangs, kerb weight, gross vehicle weight (GVW) and payload directly govern stability, comfort, and braking.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: Live Dimensions & Payload Lab</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-6">
+        <h2>Topic 4: Key Dimensions (Figure 1.3)</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Dimension</th><th>Effect on How the Car Behaves</th></tr></thead>
+            <tbody>
+              <tr><td>Wheelbase (front to rear axle)</td><td>Long = stable at speed, smoother ride, more rear legroom; bigger turning circle. Short = agile and easy to park.</td></tr>
+              <tr><td>Track width (left to right wheel)</td><td>Wider = more resistance to body roll and higher cornering stability.</td></tr>
+              <tr><td>Ground clearance</td><td>High = clears bumps and water, but raises CG (more roll). Low = stable, but scrapes speed breakers.</td></tr>
+              <tr><td>Height &amp; Width</td><td>Taller = more headroom and wind drag, higher CG. Width excludes mirrors.</td></tr>
+              <tr><td>Length / overhangs</td><td>Long overhangs add boot space but reduce approach and departure angles off-road.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card span-6">
+        <h2>Topic 5: Car Weight &amp; Payload</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Kerb weight</td><td>Car ready to drive with all fluids &amp; nearly full tank, no occupants or cargo.</td><td>1,250 kg</td></tr>
+              <tr><td>Gross Vehicle Weight (GVW)</td><td>Maximum legal total: car + passengers + luggage, set by axle/brake/tyre limits.</td><td>1,720 kg</td></tr>
+              <tr><td>Payload</td><td>GVW minus kerb weight: maximum safe load you may carry.</td><td>1,720 − 1,250 = 470 kg</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn">Exceeding payload overloads springs, brakes and tyres, lengthening stopping distance and risking tyre failure.</div>
+      </div>
+      <div class="card span-12">
+        <h2>Important Concepts Answered</h2>
+        <div class="qa-list">
+          <div class="qa-item"><div class="qa-q">Q. Why do some cars have long wheelbases?</div><div class="qa-a">A long wheelbase makes the car slower to yaw (rotate) when disturbed, so it feels planted at highway speed. It also gives more rear legroom and a smoother ride because the car pitches less over bumps. The trade-off is a larger turning circle.</div></div>
+          <div class="qa-item"><div class="qa-q">Q. Why do SUVs have more body roll than many sedans?</div><div class="qa-a">Their centre of gravity (CG) sits higher above the roll axis, giving cornering inertia a longer lever arm to tilt the body. Softer springs and narrower track relative to height add to it. Anti-roll bars and stiffer dampers limit—but do not eliminate—roll.</div></div>
+          <div class="qa-item"><div class="qa-q">Q. Why do sports cars sit closer to the ground?</div><div class="qa-a">A lower CG cuts weight transfer and body roll, a lower roof shrinks frontal area and drag, and a flat underbody keeps air flowing fast to reduce aerodynamic lift.</div></div>
+          <div class="qa-item"><div class="qa-q">Q. Why does vehicle weight affect braking and acceleration?</div><div class="qa-a">By Newton's 2nd law (<code>a = F / m</code>), more mass accelerates more slowly. And kinetic energy is <code>½ m v²</code>, so a heavier car forces the brakes to turn more energy into heat, causing brakes to run hotter and fade sooner.</div></div>
+        </div>
+      </div>
+    
+    </section>
+  </main>
+<script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+
+</body>
+</html>

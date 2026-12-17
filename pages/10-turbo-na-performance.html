@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 10: Turbocharger, Naturally Aspirated & Power vs Torque — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p10">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 3 · Topics 23, 24 & 26</div>
+        <h1>Page 10: Turbocharger, Naturally Aspirated & Power vs Torque</h1>
+        <p class="page-lead">How an exhaust-driven turbine forces extra oxygen into cylinders, why intercoolers and wastegates matter, and how torque × RPM creates horsepower.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: 3D Turbocharger, Intercooler & Spool Lag</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-6">
+        <h2>Topics 23, 24 &amp; 26: Boost, NA &amp; Performance Math (Figures 3.3–3.4)</h2>
+        <ul>
+          <li><strong>Turbocharger:</strong> Exhaust gas spins a turbine (up to 200,000 rpm), turning a compressor on a shared shaft to pack extra air (1.0–1.5 bar boost). An <strong>intercooler</strong> cools hot compressed air for denser oxygen; a <strong>wastegate</strong> limits max boost.</li>
+          <li><strong>Naturally Aspirated (NA):</strong> Breathes at atmospheric pressure only—linear throttle response and zero lag, but lower power per litre.</li>
+          <li><strong>Torque vs Power:</strong> Torque (Nm) is twisting pull; Power is work rate: <code>kW = Nm × RPM / 9549</code>. <code>1 HP = 745.7 W</code>, <code>1 PS = 735.5 W</code> (<code>1 PS = 0.986 HP</code>).</li>
+        </ul>
+        <div class="calc-grid" style="margin-top:10px">
+          <div class="calc-field"><label>Torque (Nm)</label><input id="p-nm" type="number" value="250"></div>
+          <div class="calc-field"><label>Engine Speed (RPM)</label><input id="p-rpm" type="number" step="250" value="5000"></div>
+        </div>
+        <div class="calc-result" id="p-out"></div>
+      </div>
+      <div class="card span-6">
+        <h2>Key Questions Answered</h2>
+        <div class="qa-list">
+          <div class="qa-item"><div class="qa-q">Q. Why does a 1.5L engine sometimes make more power than a 2.0L?</div><div class="qa-a">Power = torque × RPM. A turbocharged, direct-injected 1.5L fills its cylinders with pressurised air to make higher torque across a wide band, matching or beating an older naturally aspirated 2.0L.</div></div>
+          <div class="qa-item"><div class="qa-q">Q. Why does turbo lag happen?</div><div class="qa-a">At low RPM exhaust gas flow is weak and the turbine wheel has rotational inertia, causing a short pause before boost builds. Smaller turbos, twin-scroll housings, variable vanes and electric assist reduce lag.</div></div>
+          <div class="qa-item"><div class="qa-q">Q. Why is torque important?</div><div class="qa-a">Torque is what actually accelerates the car and pulls loads uphill in everyday traffic without constant downshifting. Peak power matters mostly when revving hard.</div></div>
+        </div>
+      </div>
+    
+    </section>
+  </main>
+
+ <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+
+  <script>
+      function calcPwr() {
+        var nm = parseFloat(document.getElementById('p-nm').value) || 250;
+        var rpm = parseFloat(document.getElementById('p-rpm').value) || 5000;
+        var kw = (nm * rpm) / 9549;
+        var hp = kw / 0.7457;
+        var ps = kw / 0.7355;
+        document.getElementById('p-out').textContent = 'Power = ' + kw.toFixed(1) + ' kW  |  ' + Math.round(hp) + ' HP (BHP)  |  ' + Math.round(ps) + ' PS';
+      }
+      ['p-nm','p-rpm'].forEach(function(id){ document.getElementById(id).addEventListener('input', calcPwr); });
+      calcPwr();
+    </script>
+</body>
+</html>

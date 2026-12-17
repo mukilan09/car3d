@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 09: Four-Stroke Engine, Components & Capacity — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p09">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 3 · Topics 18–22, 25</div>
+        <h1>Page 09: Four-Stroke Engine, Components & Capacity</h1>
+        <p class="page-lead">How pistons, connecting rods, crankshaft, camshaft and valves convert fuel combustion into rotation over four strokes (720° crank rotation).</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: Animated 3D Four-Stroke Engine Cutaway</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-6">
+        <h2>Topics 19–22: Four-Stroke Cycle &amp; Petrol vs Diesel (Figure 3.1)</h2>
+        <ol>
+          <li><strong>Intake:</strong> Piston moves DOWN, intake valve open → air-fuel mix (or air in diesel/DI) sucked in.</li>
+          <li><strong>Compression:</strong> Piston moves UP, both valves shut → mixture squeezed &amp; heated.</li>
+          <li><strong>Power:</strong> Spark lights petrol (9–12:1) OR injected diesel self-ignites in 500–700°C air (15–22:1) → expanding gas pushes piston DOWN.</li>
+          <li><strong>Exhaust:</strong> Piston moves UP, exhaust valve open → burnt gas pushed out.</li>
+        </ol>
+        <p><strong>Key components:</strong> Piston, connecting rod, crankshaft (reciprocating → rotary), camshaft (timed via belt/chain), valves, head gasket, flywheel, sump.</p>
+      </div>
+      <div class="card span-6">
+        <h2>Topic 25: Engine Capacity Calculator &amp; Key Q&amp;A</h2>
+        <div class="calc-grid">
+          <div class="calc-field"><label>Bore (mm)</label><input id="e-bore" type="number" step="0.1" value="74.5"></div>
+          <div class="calc-field"><label>Stroke (mm)</label><input id="e-stroke" type="number" step="0.1" value="85.9"></div>
+          <div class="calc-field"><label>Cylinders</label><input id="e-cyl" type="number" value="4"></div>
+        </div>
+        <div class="calc-result" id="e-out"></div>
+        <div class="qa-list" style="margin-top:12px">
+          <div class="qa-item"><div class="qa-q">Q. What is the difference between 3-cylinder and 4-cylinder engines?</div><div class="qa-a">A 3-cylinder is lighter, shorter and has less friction, making it compact and efficient, though its rocking vibration needs balance shafts. A 4-cylinder fires evenly every 180° crank angle, so it is smoother and more refined.</div></div>
+          <div class="qa-item"><div class="qa-q">Q. Why do some engines have different RPM limits?</div><div class="qa-a">Limits depend on piston speed (stroke length), valve-train strength, and combustion speed. Short-stroke sports petrols can rev past 8,000 rpm; long-stroke diesels peak near 4,500 rpm.</div></div>
+        </div>
+      </div>
+    
+    </section>
+  </main>
+<script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+
+  <script>
+      function calcCC() {
+        var b = parseFloat(document.getElementById('e-bore').value) || 74.5;
+        var s = parseFloat(document.getElementById('e-stroke').value) || 85.9;
+        var c = parseInt(document.getElementById('e-cyl').value, 10) || 4;
+        var cc = (Math.PI / 4) * (b * b) * s * c / 1000;
+        document.getElementById('e-out').textContent = 'Swept Capacity = ' + Math.round(cc) + ' cc (' + (cc / 1000).toFixed(2) + ' L)';
+      }
+      ['e-bore','e-stroke','e-cyl'].forEach(function(id){ document.getElementById(id).addEventListener('input', calcCC); });
+      calcCC();
+    </script>
+</body>
+</html>

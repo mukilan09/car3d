@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 20: Safety Systems, Crumple Zones, ADAS & Climate — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p20">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 10 · Safety, ADAS & Comfort</div>
+        <h1>Page 20: Safety Systems, Crumple Zones, ADAS & Climate</h1>
+        <p class="page-lead">How passive safety (crumple zones, rigid safety cell, pretensioners, airbags, ISOFIX) and active ADAS sensors (radar, camera, ultrasonic, TPMS) protect occupants.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: 3D Safety Cell, Crash Crumple & ADAS Field</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-6">
+        <h2>Passive Safety, Stability &amp; Comfort (Figure 10.1)</h2>
+        <ul>
+          <li><strong>Crumple zones &amp; Rigid safety cell:</strong> Front/rear structures deliberately fold to stretch crash time (<code>F = Δp / Δt</code>) while pillars, sills and door beams keep the cabin rigid.</li>
+          <li><strong>Seatbelts, pretensioners &amp; airbags:</strong> Pyrotechnic pretensioners remove slack in milliseconds; load limiters ease chest peak force; airbags inflate in <strong>20–40 ms</strong> (never put rear-facing child seat in front of active airbag).</li>
+          <li><strong>ISOFIX:</strong> Rigid anchor points + top tether/leg lock child seats without belts.</li>
+          <li><strong>ESC, TCS, Hill-Hold &amp; Hill-Descent:</strong> Brake individual wheels or hold slopes smoothly.</li>
+          <li><strong>Direct vs Indirect TPMS &amp; Climate Control:</strong> Direct uses wheel pressure sensors; indirect tracks ABS wheel speed. Auto climate blends A/C (which also dehumidifies misted glass) using cabin/sun/humidity sensors.</li>
+        </ul>
+      </div>
+      <div class="card span-6">
+        <h2>ADAS Sensors &amp; Functions (Figure 10.2)</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Feature</th><th>Sensor &amp; Action</th></tr></thead>
+            <tbody>
+              <tr><td>Adaptive Cruise &amp; AEB</td><td>Long-range radar (150–200 m) + front camera keep gap, warn, and brake automatically for imminent collisions.</td></tr>
+              <tr><td>Lane Departure / Keep Assist</td><td>Front/side cameras read lane markings and warn or gently steer back.</td></tr>
+              <tr><td>Blind-Spot &amp; Cross-Traffic</td><td>Rear corner radars monitor blind zones and approaching cross-traffic.</td></tr>
+              <tr><td>Parking Assist</td><td>Ultrasonic sensors (4–5 m) + rear camera aid low-speed parking.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn" style="margin-top:12px">ADAS are <strong>assistants, not autopilots</strong>: poor weather, faded lines, and dirty sensors limit them; the driver stays responsible.</div>
+      </div>
+    
+    </section>
+  </main>
+
+   <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+  
+</body>
+</html>

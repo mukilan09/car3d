@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 12: Transmissions, Clutch & Gear Ratios — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p12">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 4 · Topics 31–35, 39, 40</div>
+        <h1>Page 12: Transmissions, Clutch & Gear Ratios</h1>
+        <p class="page-lead">How MT, AT, AMT, CVT, and DCT/DSG gearboxes multiply torque at launch and keep engine RPM relaxed at highway speeds.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: Interactive 3D Gearbox (MT / AT / CVT / DSG)</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-7">
+        <h2>Topics 31–35: Comparing All Five Transmission Types</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Type</th><th>How It Works</th><th>Pros</th><th>Cons</th></tr></thead>
+            <tbody>
+              <tr><td>Manual (MT)</td><td>Driver operates friction clutch &amp; parallel-shaft lever</td><td>Cheap, light, efficient, durable, engaging</td><td>Traffic effort; clutch lining wears if slipped</td></tr>
+              <tr><td>Automatic (AT)</td><td>Fluid torque converter + planetary gearsets</td><td>Smooth, creeps easily, robust</td><td>Heavier; fluid coupling loses some energy</td></tr>
+              <tr><td>AMT</td><td>Manual gearbox operated by hydraulic/electric robot</td><td>Cheapest automatic, good mileage</td><td>Noticeable pause &amp; head-nod during shifts</td></tr>
+              <tr><td>CVT</td><td>Steel belt between variable-width pulleys</td><td>Infinite seamless ratios, economical</td><td>"Rubber band" feel; belt limits max torque</td></tr>
+              <tr><td>DCT / DSG</td><td>Two clutches (odd gears on one shaft, even on the other)</td><td>&lt;0.2 s shifts, efficient, sporty</td><td>Slight low-speed crawl jerk; costly repair</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card span-5">
+        <h2>Topics 39–40: Clutch &amp; Gear Speed Calculator (Figure 4.2)</h2>
+        <div class="formula-box">Speed (km/h) = RPM / (Gear Ratio × Final Drive) × Circumference × 0.06</div>
+        <div class="calc-grid">
+          <div class="calc-field"><label>Engine RPM</label><input id="g-rpm" type="number" step="250" value="3000"></div>
+          <div class="calc-field"><label>Gear Ratio</label><input id="g-rat" type="number" step="0.05" value="1.15"></div>
+          <div class="calc-field"><label>Final Drive</label><input id="g-fd" type="number" step="0.1" value="3.9"></div>
+          <div class="calc-field"><label>Tyre Circ (m)</label><input id="g-circ" type="number" step="0.01" value="1.985"></div>
+        </div>
+        <div class="calc-result" id="g-out"></div>
+        <div class="qa-item" style="margin-top:12px">
+          <div class="qa-q">Why does a Virtus GT's DSG behave differently from a manual?</div>
+          <div class="qa-a">A computer controls two clutches: while driving in 3rd, 4th is already pre-engaged on the second shaft, so upshifts just swap clutches in under 0.2 s without losing drive. At crawl speeds it partially slips clutches like feathering a manual pedal.</div>
+        </div>
+      </div>
+    
+    </section>
+  </main>
+
+ <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+
+  <script>
+      function calcGear() {
+        var rpm = parseFloat(document.getElementById('g-rpm').value) || 3000;
+        var gr = parseFloat(document.getElementById('g-rat').value) || 1.15;
+        var fd = parseFloat(document.getElementById('g-fd').value) || 3.9;
+        var circ = parseFloat(document.getElementById('g-circ').value) || 1.985;
+        var kmh = (rpm / (gr * fd)) * circ * 0.06;
+        document.getElementById('g-out').textContent = 'Road Speed = ' + kmh.toFixed(1) + ' km/h  |  Total Torque Multiplication = ' + (gr * fd).toFixed(2) + 'x';
+      }
+      ['g-rpm','g-rat','g-fd','g-circ'].forEach(function(id){ document.getElementById(id).addEventListener('input', calcGear); });
+      calcGear();
+    </script>
+</body>
+</html>

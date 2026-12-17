@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 16: Braking Systems, ABS, EBD, ESC & Stopping Distance — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p16">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 6 · Topics 51–60</div>
+        <h1>Page 16: Braking Systems, ABS, EBD, ESC & Stopping Distance</h1>
+        <p class="page-lead">Stopping a 1,300 kg car from 100 km/h converts ~500,000 joules of motion into brake heat in seconds. Master hydraulics, ABS 15 Hz pulsing, DOT fluids, and wet stopping distances.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: 3D Thermal Disc/Drum Brake & 15 Hz ABS</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-7">
+        <h2>Topics 52–60: Hydraulic Chain, ABS, EBD, ESC &amp; Brake Fluid (Figures 6.1–6.3)</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Grade</th><th>Base</th><th>Dry / Wet Boiling</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>DOT 3</td><td>Glycol</td><td>205 °C / 140 °C</td><td>Basic, older cars</td></tr>
+              <tr><td>DOT 4</td><td>Glycol</td><td>230 °C / 155 °C</td><td>Most modern cars</td></tr>
+              <tr><td>DOT 5.1</td><td>Glycol</td><td>260 °C / 180 °C</td><td>Performance; mixes with DOT 3 &amp; 4</td></tr>
+              <tr><td>DOT 5</td><td>Silicone</td><td>260 °C / 180 °C</td><td>Do NOT mix with glycol; not for ABS</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px"><strong>Disc vs Drum:</strong> Front discs handle 60–70% of braking and cool well in air; enclosed rear drums resist dirt and make strong parking brakes (or EPB motors) but cool poorly. Over <strong>600 °C</strong> causes pad fade or fluid boil.</p>
+        <p><strong>ABS, EBD, Brake Assist &amp; ESC:</strong> ABS prevents wheel lockup (~15 pulses/sec) so you keep steering; EBD balances front/rear pressure; Brake Assist applies full pressure on panic pedal speed; ESC brakes individual wheels to stop skids.</p>
+      </div>
+      <div class="card span-5">
+        <h2>Stopping Distance Calculator</h2>
+        <div class="calc-grid">
+          <div class="calc-field"><label>Speed (km/h)</label><input id="b-v" type="number" step="10" value="100"></div>
+          <div class="calc-field"><label>Road Grip (μ)</label><select id="b-mu"><option value="0.8">Dry Asphalt (0.8)</option><option value="0.4">Wet Road (0.4)</option><option value="0.2">Snow (0.2)</option></select></div>
+          <div class="calc-field"><label>Reaction (s)</label><input id="b-rt" type="number" step="0.1" value="1.5"></div>
+        </div>
+        <div class="calc-result" id="b-out"></div>
+        <div class="qa-list" style="margin-top:12px">
+          <div class="qa-item"><div class="qa-q">Q. Does ABS work during normal braking? Why do discs get hot, make noise, and why change brake fluid?</div><div class="qa-a">ABS stays idle in gentle stops and only pulses during lockup—keep pressing hard, don't pump the pedal! Discs get hot turning <code>½mv²</code> kinetic energy into heat; doubling speed quadruples braking distance; wet roads halve μ; squeal comes from vibration/dust/wear indicators while grinding means worn metal pads; glycol fluid absorbs water (hygroscopic), lowering boiling point and corroding ABS valves, so replace every ~2 years.</div></div>
+        </div>
+      </div>
+    
+    </section>
+  </main>
+
+  <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+
+  <script>
+      function calcStop() {
+        var vKmh = parseFloat(document.getElementById('b-v').value) || 100;
+        var mu = parseFloat(document.getElementById('b-mu').value) || 0.8;
+        var rt = parseFloat(document.getElementById('b-rt').value) || 1.5;
+        var v = vKmh / 3.6;
+        var react = v * rt;
+        var brake = (v * v) / (2 * mu * 9.81);
+        document.getElementById('b-out').textContent = 'Reaction: ' + Math.round(react) + ' m + Braking: ' + Math.round(brake) + ' m = Total Stopping Distance: ' + Math.round(react + brake) + ' m';
+      }
+      ['b-v','b-mu','b-rt'].forEach(function(id){ document.getElementById(id).addEventListener('input', calcStop); });
+      calcStop();
+    </script>
+</body>
+</html>

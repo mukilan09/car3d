@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 22: Electric Vehicle Technology & Thermal Management — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p22">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 13 (16) · EV Technology</div>
+        <h1>Page 22: Electric Vehicle Technology & Thermal Management</h1>
+        <p class="page-lead">Inside a battery-electric car: NMC vs LFP packs (300–800V), BMS, 3-phase motors & inverters, 60–70% regen recovery, AC vs DC charging, and EV calculators.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: 3D EV Skateboard, Motor & Regen Flow</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-7">
+        <h2>EV Components &amp; Thermal Management (Figure 13.1)</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>System</th><th>How It Works</th></tr></thead>
+            <tbody>
+              <tr><td>Lithium-ion battery</td><td>300–800V packs in kWh. <strong>NMC/NCA</strong> = higher energy density; <strong>LFP</strong> = safer, longer cycle life, cheaper.</td></tr>
+              <tr><td>BMS</td><td>Monitors every cell voltage &amp; temperature, balances cells, tracks SoC/SoH, and disconnects pack on fault.</td></tr>
+              <tr><td>Motor &amp; Inverter</td><td>Inverter converts DC → 3-phase AC (frequency = speed, current = torque). Full torque from 0 rpm to 15,000+ rpm via single reduction gear.</td></tr>
+              <tr><td>Regenerative braking</td><td>Motor becomes a generator when lifting off, recovering ~60–70% of braking energy and cutting brake pad wear.</td></tr>
+              <tr><td>AC vs DC Charging</td><td>AC uses on-board charger (3.3–11 kW). DC fast charging (30–250+ kW) bypasses OBC directly to pack; slows above ~80%.</td></tr>
+              <tr><td>Degradation &amp; Thermal</td><td>Liquid cooling/heating holds <strong>20–40 °C</strong> (heat pumps save winter range). Avoid constant heat, 100% storage &amp; 0% drops.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card span-5">
+        <h2>Live EV Range &amp; Charging Time Calculator</h2>
+        <div class="calc-grid">
+          <div class="calc-field"><label>Usable Battery (kWh)</label><input id="ev-kwh" type="number" value="40"></div>
+          <div class="calc-field"><label>Consumption (Wh/km)</label><input id="ev-wh" type="number" value="150"></div>
+          <div class="calc-field"><label>Energy to Add (kWh)</label><input id="ev-add" type="number" value="24"></div>
+          <div class="calc-field"><label>Charger Power (kW)</label><input id="ev-kw" type="number" step="0.1" value="7.4"></div>
+          <div class="calc-field"><label>Efficiency (0.9 AC / 0.95 DC)</label><input id="ev-eff" type="number" step="0.05" value="0.9"></div>
+        </div>
+        <div class="calc-result" id="ev-out"></div>
+      </div>
+    
+    </section>
+  </main>
+
+  <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+  <script>
+      function calcEV() {
+        var kwh = parseFloat(document.getElementById('ev-kwh').value) || 40;
+        var whkm = parseFloat(document.getElementById('ev-wh').value) || 150;
+        var addKwh = parseFloat(document.getElementById('ev-add').value) || 24;
+        var chKw = parseFloat(document.getElementById('ev-kw').value) || 7.4;
+        var eff = parseFloat(document.getElementById('ev-eff').value) || 0.9;
+        var range = (kwh * 1000) / whkm;
+        var hrs = addKwh / (chKw * eff);
+        document.getElementById('ev-out').textContent = 'Estimated Range = ' + Math.round(range) + ' km  |  Charging Time = ' + hrs.toFixed(2) + ' hours (' + Math.round(hrs * 60) + ' min)';
+      }
+      ['ev-kwh','ev-wh','ev-add','ev-kw','ev-eff'].forEach(function(id){ document.getElementById(id).addEventListener('input', calcEV); });
+      calcEV();
+    </script>
+</body>
+</html>

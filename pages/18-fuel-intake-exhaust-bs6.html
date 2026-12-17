@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 18: Fuel, Intake, Exhaust, Valved Mufflers & BS6 — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p18">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 8 · Intake, Fuel & Exhaust</div>
+        <h1>Page 18: Fuel, Intake, Exhaust, Valved Mufflers & BS6</h1>
+        <p class="page-lead">Tracing air, fuel and exhaust gases through throttle bodies, manifolds, 14.7:1 catalytic converters, DPF/SCR, valved exhaust flaps and BS6 Phase 2 emissions.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: 3D Air-Fuel-Exhaust Flow & Valved Muffler</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-12">
+        <h2>Part 8 Topics: Air + Fuel → Burn → Clean &amp; Silence (Figure 8.1)</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Component</th><th>How It Works &amp; Why It Matters</th></tr></thead>
+            <tbody>
+              <tr><td>Petrol (RON) &amp; Diesel (Cetane)</td><td>Petrol resists self-ignition (high RON prevents knock in turbo/high-CR engines). Diesel self-ignites readily (Cetane measures ignition quality).</td></tr>
+              <tr><td>Tank, Pump, Filters, Injectors</td><td>Baffled tank + EVAP vapour trap; in-tank pump (3–6 bar) + DI high-pressure pump. Clogged filters starve load; dirty injectors cause rough idle.</td></tr>
+              <tr><td>Air Filter, Throttle, Intake Manifold</td><td>Air filter stops grit; drive-by-wire throttle regulates air; long intake runners boost low-RPM torque while short runners aid high-RPM power.</td></tr>
+              <tr><td>Exhaust Manifold, Catalyst, O2 Sensors</td><td>Headers collect cylinder pulses. Three-way catalyst (Pt/Pd/Rh) cleans CO, HC &amp; NOx at ~<strong>14.7:1 AFR</strong>. Diesels add DPF &amp; AdBlue SCR. Pre/post O2 sensors monitor mixture &amp; catalyst health.</td></tr>
+              <tr><td>Muffler, Resonator, Back Pressure, Valved Exhaust</td><td>Muffler cuts noise; resonator cancels cruising drone. Tuned back pressure helps low-RPM scavenging. Motor-driven <strong>valved exhaust flaps</strong> stay quiet in comfort and open in sport mode (distinct from BMW <em>Valvetronic</em> variable intake valve lift).</td></tr>
+              <tr><td>BS6 &amp; Phase 2 Emissions</td><td>Mandates diesel DPFs, strict NOx/particulate limits, and real-driving-emissions (RDE) monitors. Removing cats/DPFs is illegal and breaks sensor logic.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+    </section>
+  </main>
+
+  <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+</body>
+</html>

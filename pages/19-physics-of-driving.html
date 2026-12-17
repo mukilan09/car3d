@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 19: Physics of Driving: Energy, Centripetal & Grip — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p19">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 9 · Physics of Driving</div>
+        <h1>Page 19: Physics of Driving: Energy, Centripetal & Grip</h1>
+        <p class="page-lead">Newton's laws, kinetic energy (½mv²), momentum, friction coefficients, centripetal vs centrifugal effect, hydroplaning, and highway air resistance.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: 3D Kinetic Energy & Centripetal Track Lab</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-7">
+        <h2>Driving Physics Reference (Figure 9.1)</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Concept</th><th>Law / Formula &amp; Real-World Meaning</th></tr></thead>
+            <tbody>
+              <tr><td>Newton's 3 Laws</td><td>1st: Inertia keeps you moving in a crash (seatbelts). 2nd: <code>F = m·a</code>. 3rd: Tyre pushes road backward; road pushes car forward.</td></tr>
+              <tr><td>Kinetic Energy &amp; Momentum</td><td><code>KE = ½ m v²</code>; <code>p = m v</code>. Doubling speed means <strong>4× energy</strong> (30→60 = 4×; 30→90 = 9×) for brakes to absorb!</td></tr>
+              <tr><td>Friction (μ)</td><td>Dry asphalt μ ≈ 0.8–1.0, Wet ≈ 0.4–0.6, Snow ≈ 0.2, Ice ≈ 0.1.</td></tr>
+              <tr><td>Centripetal vs Centrifugal</td><td>Inward tyre force <code>F = m v² / r</code> turns the car; outward "centrifugal" push is apparent inertia in the turning frame.</td></tr>
+              <tr><td>CG, Weight Split &amp; Cornering</td><td>50:50 balances braking/traction vs 60:40. Max lateral g ≈ <code>μ · g</code> (~0.9 g dry). 0–100 in 8 s ≈ 3.5 m/s² (0.35 g).</td></tr>
+              <tr><td>Hydroplaning &amp; Economy</td><td>Tyre rides on a water wedge at speed (worse with worn tread/low psi). Dropping 120→100 km/h cuts highway fuel use by <strong>15–20%</strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card span-5">
+        <h2>Physics Calculator</h2>
+        <div class="calc-grid">
+          <div class="calc-field"><label>Mass (kg)</label><input id="ph-m" type="number" value="1300"></div>
+          <div class="calc-field"><label>Speed (km/h)</label><input id="ph-v" type="number" value="100"></div>
+          <div class="calc-field"><label>Turn Radius (m)</label><input id="ph-r" type="number" value="50"></div>
+          <div class="calc-field"><label>Grip (μ)</label><input id="ph-mu" type="number" step="0.1" value="0.8"></div>
+        </div>
+        <div class="calc-result" id="ph-out"></div>
+      </div>
+    
+    </section>
+  </main>
+
+   <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+  <script>
+      function calcPhys() {
+        var m = parseFloat(document.getElementById('ph-m').value) || 1300;
+        var vKmh = parseFloat(document.getElementById('ph-v').value) || 100;
+        var r = parseFloat(document.getElementById('ph-r').value) || 50;
+        var mu = parseFloat(document.getElementById('ph-mu').value) || 0.8;
+        var v = vKmh / 3.6;
+        var ke = 0.5 * m * v * v / 1000;
+        var vmax = Math.sqrt(mu * 9.81 * r) * 3.6;
+        document.getElementById('ph-out').textContent = 'KE = ' + Math.round(ke) + ' kJ | Momentum = ' + Math.round(m * v) + ' kg·m/s | Max Corner Speed (r=' + r + 'm) = ' + Math.round(vmax) + ' km/h';
+      }
+      ['ph-m','ph-v','ph-r','ph-mu'].forEach(function(id){ document.getElementById(id).addEventListener('input', calcPhys); });
+      calcPhys();
+    </script>
+</body>
+</html>

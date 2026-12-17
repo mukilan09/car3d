@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 03: Body Structure & Car Materials — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p03">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 1 · Topics 3 & 8</div>
+        <h1>Page 03: Body Structure & Car Materials</h1>
+        <p class="page-lead">How cars are built underneath the paint: Monocoque unibody shells vs Ladder frames, A/B/C pillars, and why engineers mix steel, aluminium, CFRP, and plastics.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: Monocoque vs Ladder Frame & Materials</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-6">
+        <h2>Topic 3: Monocoque vs Ladder Frame (Figure 1.2)</h2>
+        <p><strong>Ladder frame (separate chassis):</strong> Two long steel rails joined by cross-members form a separate chassis; the body bolts on top. Tough, easy to repair, and great for heavy loads and towing, but heavier. Used in body-on-frame SUVs, pick-ups, and trucks.</p>
+        <p><strong>Monocoque (unibody):</strong> Floor, A/B/C pillars, roof and side rails are welded into one load-bearing shell. Lighter, stiffer for its weight, quieter, and lets engineers design front and rear <strong>crumple zones</strong>. Almost every modern passenger car uses a monocoque.</p>
+        <div class="callout">
+          <strong>Bolt-on skin vs structure:</strong> Doors, front wings (fenders) and bonnet are mostly bolt-on outer panels rather than primary load-bearing structure. The word <em>chassis</em> is also used loosely for everything under the body: frame, suspension, steering, brakes and wheels.
+        </div>
+      </div>
+      <div class="card span-6">
+        <h2>Topic 8: Car Materials</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Material</th><th>Strengths</th><th>Weaknesses</th><th>Typical Use</th></tr></thead>
+            <tbody>
+              <tr><td>Mild / high-strength steel</td><td>Cheap, strong, easy to weld &amp; repair, recyclable</td><td>Heavy, rusts without coating</td><td>Body shell, safety cell (press-hardened steel in A/B/C pillars)</td></tr>
+              <tr><td>Aluminium</td><td>~1/3 density of steel, corrosion resistant</td><td>Costlier, harder to repair, less stiff per thickness</td><td>Bonnet, doors, engine blocks, alloy wheels, premium bodies</td></tr>
+              <tr><td>Carbon fibre (CFRP)</td><td>Very light, extremely stiff and strong</td><td>Very expensive, slow to make, hard to repair</td><td>Supercar tubs, spoilers, roofs</td></tr>
+              <tr><td>Plastics &amp; composites</td><td>Light, mouldable, absorb small impacts, no rust</td><td>Lower strength, can crack or fade</td><td>Bumpers, interior trim, fuel tanks, grilles</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+    </section>
+  </main>
+
+ <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+
+  
+</body>
+</html>

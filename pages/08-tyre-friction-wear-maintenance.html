@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 08: Tyre Friction, Types, Wear & Maintenance — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p08">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 2 · Topics 13–16</div>
+        <h1>Page 08: Tyre Friction, Types, Wear & Maintenance</h1>
+        <p class="page-lead">How tyres share one total grip budget (the friction circle), radial/tubeless/run-flat/winter tyres, reading wear patterns, and rotation/balancing/alignment.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: 3D Wear Patterns & Friction Circle</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-6">
+        <h2>Topics 13, 14 &amp; 16: Friction, Types &amp; Maintenance</h2>
+        <ul>
+          <li><strong>Grip vs Traction vs Rolling Resistance:</strong> Grip resists sideways sliding; traction is driving/braking grip; rolling resistance is energy lost flexing the tyre. The <strong>friction circle</strong> is one shared grip budget: use 100% for braking and 0% remains for steering.</li>
+          <li><strong>Tyre types:</strong> <em>Radial</em> (standard cords across tread), <em>Tubeless</em> (airtight liner, slow air loss on puncture), <em>Run-flat</em> (stiff sidewalls allow ~80 km at ≤80 km/h after puncture), <em>Summer / Winter / All-season</em> (winter tyres use fine slits called <em>sipes</em>).</li>
+          <li><strong>Maintenance:</strong> <em>Rotation</em> (front/rear every 8,000–10,000 km), <em>Balancing</em> (wheel weights stop speed vibration), <em>Alignment</em> (camber, toe, caster—check after potholes). Legal minimum tread is <strong>1.6 mm</strong> (TWI bars), though wet grip drops well before that.</li>
+        </ul>
+      </div>
+      <div class="card span-6">
+        <h2>Topic 15: Reading Tyre Wear Patterns</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Wear Pattern</th><th>Most Likely Cause</th><th>What to Do</th></tr></thead>
+            <tbody>
+              <tr><td>Both shoulders worn</td><td>Underinflation (or hard cornering)</td><td>Raise pressure to cold placard; check slow leak</td></tr>
+              <tr><td>Centre worn</td><td>Overinflation</td><td>Reduce to placard (cold)</td></tr>
+              <tr><td>One shoulder (inner/outer)</td><td>Camber misalignment, worn bushes</td><td>Wheel alignment &amp; suspension check</td></tr>
+              <tr><td>Feathered tread edges</td><td>Toe misalignment</td><td>Toe alignment</td></tr>
+              <tr><td>Cupping / scalloped patches</td><td>Worn shock absorbers, unbalanced wheel</td><td>Replace dampers &amp; balance wheel</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+    </section>
+  </main>
+
+<script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+
+</body>
+</html>

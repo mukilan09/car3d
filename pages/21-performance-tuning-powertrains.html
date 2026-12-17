@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 21: Performance, Tuning & All Powertrain Types — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p21">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Parts 11–12 (13 & 15) · Tuning & Powertrains</div>
+        <h1>Page 21: Performance, Tuning & All Powertrain Types</h1>
+        <p class="page-lead">Power-to-weight ratio, 0–100 & quarter-mile benchmarks, Stage 1/2 ECU remaps, dyno testing, and comparing all 9 powertrain types from Petrol to Hydrogen FCEV.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: 3D Powertrain Comparator & Stage 1/2 Lab</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-5">
+        <h2>Car Performance &amp; Tuning (Part 11 / 13)</h2>
+        <ul>
+          <li><strong>0–100 km/h &amp; Quarter-mile (402 m):</strong> Benchmarks launch &amp; mid-range pull (hot hatches ~14–15 s; supercars &lt;11 s).</li>
+          <li><strong>Power-to-weight:</strong> Best acceleration predictor (e.g. <code>110 kW / 1,250 kg = 88 W/kg</code> ≈ 120 PS/tonne).</li>
+          <li><strong>Top speed &amp; Launch control:</strong> Power equals drag + rolling resistance (rises with <code>v³</code>). Launch control holds optimal RPM &amp; manages slip.</li>
+          <li><strong>Stage 1 vs Stage 2:</strong> Stage 1 = software ECU remap (+15–30% on turbos). Stage 2 = remap + freer downpipe/exhaust + larger intercooler. Always upgrade <strong>tyres, brake pads/fluid &amp; suspension first!</strong></li>
+          <li><strong>Testing &amp; Trade-offs:</strong> Chassis dyno reads 10–15% lower at wheels than crank; extra power stresses clutch/gearbox/brakes and may affect warranty/legality.</li>
+        </ul>
+      </div>
+      <div class="card span-7">
+        <h2>All 9 Powertrain Types Compared (Part 12 / 15)</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Type</th><th>How It Works</th><th>Strengths</th><th>Limitations</th></tr></thead>
+            <tbody>
+              <tr><td>Petrol</td><td>Spark-ignition engine</td><td>Cheap, smooth, quiet, fast refuel</td><td>Lower efficiency than diesel; CO2</td></tr>
+              <tr><td>Diesel</td><td>Compression-ignition engine</td><td>Strong torque, 20–30% better economy</td><td>Costly emissions gear, noisier</td></tr>
+              <tr><td>CNG</td><td>Compressed gas (~200 bar) in petrol engine</td><td>Low running cost, cleaner burn</td><td>Boot space lost, lower power, fewer pumps</td></tr>
+              <tr><td>LPG</td><td>Liquefied propane/butane at modest pressure</td><td>Cheaper than petrol, cleaner</td><td>Slightly less power, tank space</td></tr>
+              <tr><td>Mild hybrid</td><td>48V/12V motor-generator assists &amp; start-stop</td><td>Low cost, 5–10% better economy</td><td>Cannot drive on electricity alone</td></tr>
+              <tr><td>Strong hybrid</td><td>Larger battery &amp; motors drive at low speeds</td><td>Great city economy, no plug</td><td>Complex, heavier, small EV range</td></tr>
+              <tr><td>Plug-in hybrid (PHEV)</td><td>10–25 kWh plug-in battery + engine</td><td>40–80 km pure EV + long range</td><td>Heavy; must charge regularly</td></tr>
+              <tr><td>Battery electric (EV)</td><td>Battery powers electric motor; no ICE</td><td>Instant torque, zero tailpipe, low cost</td><td>Charge time, range, upfront cost</td></tr>
+              <tr><td>Hydrogen FCEV</td><td>700-bar H2 + O2 fuel-cell stack</td><td>Fast refuel, long range, water only</td><td>H2 cost, very few stations</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+    </section>
+  </main>
+
+   <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 02: Car Design: Body Types & Silhouettes — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p02">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 1 · Topic 2</div>
+        <h1>Page 02: Car Design: Body Types & Silhouettes</h1>
+        <p class="page-lead">Body style decides interior packaging, ride height, centre of gravity, aerodynamic drag, and how a car feels on the road.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: 6 Body Silhouettes 3D Explorer</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-12">
+        <h2>Common Body Styles (Figure 1.1)</h2>
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead><tr><th>Body Type</th><th>Shape &amp; Packaging</th><th>Strengths</th><th>Trade-offs</th></tr></thead>
+            <tbody>
+              <tr><td>Sedan</td><td>3-box shape with separate boot lid</td><td>Low centre of gravity, sleek aerodynamics, quiet boot isolation</td><td>Less flexible cargo opening than hatchback</td></tr>
+              <tr><td>Hatchback</td><td>2-box shape; boot merged with cabin</td><td>Compact footprint, easy parking, fold-flat tall cargo space</td><td>Shorter rear overhang, smaller boot with seats up</td></tr>
+              <tr><td>SUV</td><td>High seating, tall roof, extra ground clearance</td><td>Clears rough roads &amp; water, commanding view, family space</td><td>Higher centre of gravity (more body roll) &amp; higher drag (Cd 0.33–0.40)</td></tr>
+              <tr><td>MPV</td><td>Maximised people space, sliding / 3-row layout</td><td>Best passenger volume per metre of length</td><td>Boxier aerodynamics, less sporty dynamics</td></tr>
+              <tr><td>Coupe</td><td>Two doors, sloping roofline, low stance</td><td>Lowest drag and centre of gravity, sharp cornering feel</td><td>Tight rear headroom and smaller entry</td></tr>
+              <tr><td>Convertible</td><td>Folding fabric or retractable hardtop roof</td><td>Open-air driving visibility and enjoyment</td><td>Heavier sill reinforcements needed to restore body stiffness</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+    </section>
+  </main>
+
+ <script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+
+  
+</body>
+</html>

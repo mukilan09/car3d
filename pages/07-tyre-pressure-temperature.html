@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 07: Special Lesson: Tyre Pressure & Temperature — How Cars Really Work 3D</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page-id="p07">
+  <main class="main-content">
+    <section class="page-hero">
+      <div>
+        <div class="part-kicker">Part 2 · Topics 11 & 12</div>
+        <h1>Page 07: Special Lesson: Tyre Pressure & Temperature</h1>
+        <p class="page-lead">Pressure units (1 bar = 14.5 psi = 100 kPa), contact patch physics, cold vs hot tyres, and the 5 essential rules every driver must master.</p>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title"><span class="live-dot"></span> Interactive 3D Model: Contact Patch & Gay-Lussac Simulator</div>
+        <div class="lab-toolbar">
+          <button class="btn" id="btn-auto-rot" type="button">Auto-Rotate: OFF</button>
+          <button class="btn" id="btn-reset-cam" type="button">Reset Camera</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="viewport-wrap">
+          <div id="three-stage"></div>
+          <div class="hud-overlay">
+            <div class="hud-badge" id="scene-hud"></div>
+          </div>
+          <div class="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click 3D parts to inspect</div>
+        </div>
+        <div class="controls-panel" id="scene-controls"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      
+      <div class="card span-7">
+        <h2>Special Lesson: The Five Things to Understand</h2>
+        <ol>
+          <li><strong>Why measure when cold?</strong> The door-jamb / fuel-flap placard assumes ambient temperature (car parked 3+ hours or driven under 2 km). A hot reading is higher and cannot be compared with the placard.</li>
+          <li><strong>Why does pressure rise after driving?</strong> Flexing rubber creates heat; heated air expands in a nearly fixed volume (Gay-Lussac's law), raising pressure by <strong>~1 psi for every 6 °C rise</strong> (a 3–6 psi rise on the highway is normal).</li>
+          <li><strong>Why do underinflated tyres run hotter?</strong> They flex more at the sidewall each rotation—and flexing makes heat, accelerating wear, blowout risk, and rolling resistance (worse fuel economy).</li>
+          <li><strong>Why can overinflation hurt?</strong> The centre tread bulges outward, shrinking the contact patch. Less rubber on the road reduces grip, lengthens stopping distance, gives a harsher ride, and wears the centre strip.</li>
+          <li><strong>Why never bleed air from a hot tyre?</strong> The extra pressure is temporary. Bleeding air down to the cold placard figure while hot leaves the tyre dangerously <em>underinflated</em> once it cools!</li>
+        </ol>
+      </div>
+      <div class="card span-5">
+        <h2>Pressure Unit &amp; Temp Rise Calculator</h2>
+        <div class="calc-grid">
+          <div class="calc-field"><label>Cold Pressure (psi)</label><input id="tp-psi" type="number" value="32"></div>
+          <div class="calc-field"><label>Temp Rise After Drive (°C)</label><input id="tp-dt" type="number" value="30"></div>
+        </div>
+        <div class="calc-result" id="tp-out"></div>
+        <h3>Topic 12: Tyre Temperature Window</h3>
+        <p>Internal air differs by <strong>20–40 °C</strong> between cold and hot driving. Rubber compounds grip best within a target temperature window: sporty tyres need warming up, whereas winter compounds stay soft below ~7 °C.</p>
+        <div class="callout warn">Always use the <strong>placard</strong> in the door jamb or fuel flap—never the maximum pressure stamped on the sidewall!</div>
+      </div>
+    
+    </section>
+  </main>
+
+<script src="../three.min.js"></script>
+<script src="../js/orbit.js"></script>
+<script src="../manifest.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scene part1.js"></script>
+<script src="../js/scene part 2.js"></script>
+<script src="../js/scene part 3.js"></script>
+<script src="../js/app shell.js"></script>
+
+  <script>
+      function calcPsi() {
+        var psi = parseFloat(document.getElementById('tp-psi').value) || 32;
+        var dt = parseFloat(document.getElementById('tp-dt').value) || 0;
+        var hotPsi = psi + dt / 6;
+        var bar = hotPsi / 14.5038;
+        document.getElementById('tp-out').textContent = 'Hot Pressure ≈ ' + hotPsi.toFixed(1) + ' psi  |  ' + bar.toFixed(2) + ' bar  |  ' + Math.round(bar * 100) + ' kPa';
+      }
+      ['tp-psi','tp-dt'].forEach(function(id){ document.getElementById(id).addEventListener('input', calcPsi); });
+      calcPsi();
+    </script>
+</body>
+</html>
